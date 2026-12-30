@@ -1,14 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { RouterProvider } from 'react-router/dom';
 import '@fontsource-variable/roboto';
 import './index.css';
- 
-export function Temp() {
-  return <h1 className="p-5 text-2xl font-bold">B-Social starts here</h1>;
-}
+import { router } from './app/Router';
  
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Temp />
+    <RouterProvider router={router} />
   </StrictMode>,
 );

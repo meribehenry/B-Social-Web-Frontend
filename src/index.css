@@ -1,1 +1,132 @@
 @import "tailwindcss";
+
+/* "dark:" means "an ancestor has class .dark" (Part 1, Section 7) */
+@custom-variant dark (&:where(.dark, .dark *));
+ 
+/* ---------- 1. PALETTE: your colours, your names ---------- */
+@theme static {
+  --color-indigo-base: #4c6ef5;
+  --color-indigo-tint: #5c7cfa;
+  --color-indigo-tint-2: #748ffc;
+  --color-indigo-tint-3: #dbe4ff;
+  --color-indigo-shade: #3b5bdb;
+ 
+  --color-gray-base: #495057;
+  --color-gray-tint-1: #868e96;
+  --color-gray-tint-2: #adb5bd;
+  --color-gray-tint-3: #dee2e6;
+  --color-gray-tint-4: #e9ecef;
+  --color-gray-tint-5: #f1f3f5;
+  --color-gray-shade-1: #343a40;
+  --color-gray-shade-2: #212529;
+ 
+  --color-yellow-base: #ffd43b;
+  --color-yellow-tint: #ffe066;
+  --color-yellow-shade: #fcc419;
+  --color-yellow-shade-2: #fab005;
+ 
+  --color-red-base: #e03131;
+  --color-red-tint: #ff6b6b;
+}
+ 
+/* ---------- 2. MEANING: light mode values ---------- */
+:root {
+  --background: #ffffff;
+  --foreground: var(--color-gray-shade-2);
+  --card: #ffffff;
+  --muted: var(--color-gray-tint-5);
+  --muted-foreground: var(--color-gray-base);
+  --border: var(--color-gray-tint-3);
+  --skeleton: var(--color-gray-tint-4);
+ 
+  --primary: var(--color-indigo-base);
+  --primary-foreground: #ffffff;
+  --primary-hover: var(--color-indigo-shade);
+ 
+  --brand: var(--color-indigo-base);
+  --brand-text: var(--color-indigo-shade);
+  --reaction: transparent;
+ 
+  --accent: var(--color-yellow-base);
+  --accent-foreground: var(--color-gray-shade-2);
+ 
+  --destructive: var(--color-red-base);
+  --destructive-foreground: #ffffff;
+  --ring: var(--color-indigo-base);
+}
+ 
+/* ---------- 2b. MEANING: dark mode (same names, new values) ---------- */
+.dark {
+  color-scheme: dark;
+  --background: var(--color-gray-shade-2);
+  --foreground: var(--color-gray-tint-5);
+  --card: var(--color-gray-shade-2);
+  --muted: var(--color-gray-base);
+  --muted-foreground: var(--color-gray-tint-2);
+  --border: var(--color-gray-base);
+  --skeleton: var(--color-gray-base);
+ 
+  --primary: #ffffff;
+  --primary-foreground: var(--color-gray-shade-2);
+  --primary-hover: var(--color-gray-tint-4);
+ 
+  --brand: var(--color-indigo-base);
+  --brand-text: var(--color-indigo-tint-2);
+  --reaction: var(--color-gray-tint-4);
+ 
+  --destructive: var(--color-red-tint);
+  --destructive-foreground: var(--color-gray-shade-2);
+  --ring: var(--color-indigo-tint-2);
+}
+ 
+/* ---------- 3. MAPPING: let Tailwind use the meanings ---------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-skeleton: var(--skeleton);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-brand: var(--brand);
+  --color-brand-text: var(--brand-text);
+  --color-reaction: var(--reaction);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+ 
+  --font-sans: "Roboto Variable", ui-sans-serif, system-ui, sans-serif;
+}
+ 
+/* extra font sizes (Tailwind already has 12px = text-xs, 16px = text-base,
+   20px = text-xl, 24px = text-2xl, 48px = text-5xl) */
+@theme {
+  --text-tiny: 0.625rem;      /* 10px */
+  --text-display: 4.875rem;   /* 78px: landing hero on desktop */
+}
+ 
+/* ---------- 4. BASE: page and heading defaults ---------- */
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background font-sans text-foreground antialiased; }
+ 
+  h1, h2, h3, h4, h5 { font-weight: 700; line-height: 1.2; }
+  h1 { font-size: 2.5rem;  letter-spacing: -0.025em; }   /* 40px */
+  h2 { font-size: 2rem;    letter-spacing: -0.02em; }    /* 32px */
+  h3 { font-size: 1.75rem; letter-spacing: -0.015em; }   /* 28px */
+  h4 { font-size: 1.5rem;  letter-spacing: -0.01em; }    /* 24px */
+  h5 { font-size: 1.25rem; letter-spacing: -0.01em; }    /* 20px */
+ 
+  @media (min-width: 1024px) {                           /* your sizes */
+    h1 { font-size: 3.875rem; }   /* 62px */
+    h2 { font-size: 3rem; }       /* 48px */
+    h3 { font-size: 2.5rem; }     /* 40px */
+    h4 { font-size: 2rem; }       /* 32px */
+    h5 { font-size: 1.5rem; }     /* 24px */
+  }
+}
